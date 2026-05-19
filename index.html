@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scent Haus</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">Scent Haus</div>
+  <div class="navbar-nav">
+    <button class="nav-link active" id="nav-shop">Shop</button>
+    <div class="nav-cart-wrap">
+      <button class="nav-link" id="nav-cart">Cart</button>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </div>
+    <div class="nav-cart-wrap">
+      <button class="nav-link" id="nav-wish">Wishlist</button>
+      <span class="cart-badge" id="wish-badge" style="background:var(--brown);"></span>
+    </div>
+    <button class="nav-link" id="nav-history">Orders</button>
+    <span class="nav-user" id="user-name"></span>
+    <button class="btn-logout" id="btn-logout">Sign Out</button>
+  </div>
+</nav>
+
+<div class="page-container">
+
+  <!-- SHOP VIEW -->
+  <div class="view" id="view-shop" style="display:block;">
+    <h2 class="section-heading">Our Collection</h2>
+
+    <div class="filter-bar">
+      <input class="search-input" type="text" id="search-input" placeholder="Search perfumes…">
+      <select class="sort-select" id="sort-select">
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="filter-chips">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="For Her">For Her</button>
+      <button class="filter-btn" data-cat="For Him">For Him</button>
+      <button class="filter-btn" data-cat="Unisex">Unisex</button>
+      <button class="filter-btn" data-cat="Gift Set">Gift Set</button>
+      <span id="result-count" class="result-count"></span>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;">Loading…</p>
+    </div>
+
+    <button class="btn-load-more" id="btn-load-more" style="display:none;">Load More</button>
+  </div>
+
+  <!-- CART VIEW -->
+  <div class="view" id="view-cart" style="display:none;">
+    <h2 class="section-heading">Shopping Cart</h2>
+    <div class="cart-container">
+      <div id="cart-items">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer">
+        <div>
+          <div class="cart-total-label">Total</div>
+          <div class="cart-total-amount" id="cart-total">₹0.00</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <select class="payment-select" id="payment-method"></select>
+          <button class="btn-checkout" id="btn-checkout">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST VIEW -->
+  <div class="view" id="view-wishlist" style="display:none;">
+    <h2 class="section-heading">Wishlist ♥</h2>
+    <div class="cart-container">
+      <div id="wishlist-items">
+        <p class="empty-cart">Your wishlist is empty.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div class="view" id="view-history" style="display:none;">
+    <h2 class="section-heading">Order History</h2>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Date</th><th>Order ID</th><th>Items</th><th>Total</th><th>Bill</th>
+        </tr>
+      </thead>
+      <tbody id="history-body">
+        <tr><td colspan="5" style="text-align:center;color:var(--muted);">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-backdrop" id="payment-modal">
+  <div class="modal-box">
+    <h3>Payment</h3>
+    <span id="pay-summary"></span>
+    <div class="spinner" id="pay-spinner" style="display:none;"></div>
+    <span id="pay-status"></span>
+    <button class="btn-modal" id="pay-done-btn" style="display:none;"></button>
+  </div>
+</div>
+
+<!-- Bill Modal -->
+<div class="modal-backdrop" id="bill-modal">
+  <div class="modal-box">
+    <h3>Purchase Bill</h3>
+    <pre id="bill-content"></pre>
+    <div class="bill-actions">
+      <button class="btn-modal" id="btn-print-bill">Print</button>
+      <button class="btn-modal" onclick="closeModal('bill-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

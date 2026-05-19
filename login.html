@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scent Haus — Sign In</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-page">
+
+  <!-- LOGIN BOX -->
+  <div class="login-card" id="login-box">
+    <div class="login-brand">Scent Haus</div>
+    <div class="login-sub">LUXURY PERFUMES</div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn-primary" id="btn-login">Sign In</button>
+    <p class="error-msg" id="login-error"></p>
+    <div class="form-links">
+      <a id="btn-forgot">Forgot password?</a>
+      <a id="go-to-register">Create account</a>
+    </div>
+  </div>
+
+  <!-- REGISTER BOX -->
+  <div class="login-card" id="register-box" style="display:none;">
+    <div class="login-brand">Scent Haus</div>
+    <div class="login-sub">CREATE ACCOUNT</div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="reg-name" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="reg-email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Mobile</label>
+      <input type="tel" id="reg-mobile" placeholder="+91 00000 00000">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="reg-pass" placeholder="Min 6 characters">
+    </div>
+    <button class="btn-primary" id="btn-register">Create Account</button>
+    <p class="error-msg" id="register-error"></p>
+    <div class="form-links">
+      <span></span>
+      <a id="go-to-login">Back to sign in</a>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

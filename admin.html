@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scent Haus — Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">Scent Haus <span class="admin-badge">ADMIN</span></div>
+  <div class="navbar-nav">
+    <button class="btn-logout" id="btn-logout">Sign Out</button>
+  </div>
+</nav>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-value" id="stat-products">—</div>
+    <div class="stat-label">Active Products</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" id="stat-orders">—</div>
+    <div class="stat-label">Total Orders</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" id="stat-revenue">—</div>
+    <div class="stat-label">Total Revenue</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" id="stat-lowstock">—</div>
+    <div class="stat-label">Low Stock Items</div>
+  </div>
+</div>
+
+<div class="admin-layout">
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="products">Products</button>
+    <button class="admin-tab" data-tab="orders">Orders</button>
+  </div>
+
+  <!-- PRODUCTS PANEL -->
+  <div class="tab-panel" id="panel-products" style="display:block;">
+    <div class="admin-form">
+      <h3 id="form-title">Add New Product</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Product Title *</label>
+          <input type="text" id="prod-title" placeholder="e.g. Rose Noir EDP">
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <select id="prod-category">
+            <option>For Her</option>
+            <option>For Him</option>
+            <option>Unisex</option>
+            <option>Gift Set</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row three">
+        <div class="form-field">
+          <label>Price (₹) *</label>
+          <input type="number" id="prod-price" placeholder="2499" min="0" step="0.01">
+        </div>
+        <div class="form-field">
+          <label>Stock Quantity *</label>
+          <input type="number" id="prod-qty" placeholder="50" min="0">
+        </div>
+        <div class="form-field">
+          <label>Image URL</label>
+          <input type="url" id="prod-image" placeholder="https://…/image.jpg">
+        </div>
+      </div>
+      <div id="image-preview-wrap" style="display:none;margin-bottom:12px;">
+        <img id="image-preview" src="" alt="Preview" style="height:80px;border-radius:4px;border:1px solid var(--border);object-fit:cover;">
+      </div>
+      <div class="form-field" style="margin-bottom:14px;">
+        <label>Description</label>
+        <textarea id="prod-desc" placeholder="Describe the fragrance, notes, size…"></textarea>
+      </div>
+      <div class="admin-form-actions">
+        <button class="btn-save" id="btn-save">Save Product</button>
+        <button class="btn-cancel-form" id="btn-cancel">Cancel</button>
+        <button class="btn-seed" id="btn-seed">🌱 Seed Sample Products</button>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <div class="admin-table-toolbar">
+        <input class="admin-search" type="text" id="admin-search" placeholder="Search products…">
+        <label class="show-deleted-label">
+          <input type="checkbox" id="show-deleted"> Show removed products
+        </label>
+        <span id="product-count" class="product-count-badge"></span>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th><th>Title</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="product-table-body">
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ORDERS PANEL -->
+  <div class="tab-panel" id="panel-orders" style="display:none;">
+    <div class="admin-table-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Date</th><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Bill</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body">
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="bill-modal">
+  <div class="modal-box">
+    <h3>Purchase Bill</h3>
+    <pre id="bill-content"></pre>
+    <div class="bill-actions">
+      <button class="btn-modal" onclick="window.print()">Print</button>
+      <button class="btn-modal" onclick="closeBill()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
